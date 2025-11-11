@@ -13,17 +13,20 @@ class DiscoveryScreen extends StatefulWidget {
 }
 
 class _DiscoveryScreenState extends State<DiscoveryScreen> {
+  ConnectionProvider? _connectionProvider;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ConnectionProvider>().startDiscovery();
+      _connectionProvider = context.read<ConnectionProvider>();
+      _connectionProvider?.startDiscovery();
     });
   }
 
   @override
   void dispose() {
-    context.read<ConnectionProvider>().stopDiscovery();
+    _connectionProvider?.stopDiscovery();
     super.dispose();
   }
 

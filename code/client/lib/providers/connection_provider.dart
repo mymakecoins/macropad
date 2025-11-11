@@ -18,7 +18,7 @@ class ConnectionProvider extends ChangeNotifier {
   bool get isConnected => _status == ConnectionStatus.connected;
 
   ConnectionProvider() {
-    _webSocketService.statusStream.listen((status) {
+    _webSocketService.statusStream.listen((ConnectionStatus status) {
       _status = status;
       notifyListeners();
     });

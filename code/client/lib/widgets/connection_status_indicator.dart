@@ -44,7 +44,7 @@ class ConnectionStatusIndicator extends StatelessWidget {
 
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          color: statusColor.withOpacity(0.1),
+          color: statusColor.withAlpha((0.1 * 255).round()),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

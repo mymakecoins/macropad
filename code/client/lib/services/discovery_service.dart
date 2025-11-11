@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
-import 'models/server_info.dart';
+import '../models/server_info.dart';
 
 class DiscoveryService {
   static const int discoveryPort = 8765;

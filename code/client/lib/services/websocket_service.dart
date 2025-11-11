@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:web_socket_channel/web_socket_channel.dart';
-import 'models/connection_status.dart';
+import '../models/connection_status.dart';
 
 class WebSocketService {
   WebSocketChannel? _channel;
