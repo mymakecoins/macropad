@@ -1,0 +1,44 @@
+name: macro_pad_client
+description: Macro Pad Virtual - Aplicativo Cliente Mobile
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Material Design 3
+  material_design_icons_flutter: ^7.0.7296
+  
+  # Estado e persistência
+  provider: ^6.1.1
+  shared_preferences: ^2.2.2
+  
+  # Comunicação
+  web_socket_channel: ^2.4.0
+  
+  # Rede e descoberta
+  network_info_plus: ^5.0.1
+  
+  # UI e utilitários
+  flutter_svg: ^2.0.9
+  image_picker: ^1.0.7
+  
+  # Ícones
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/icons/
+    - assets/images/
+

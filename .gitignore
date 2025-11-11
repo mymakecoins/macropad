@@ -1,0 +1,41 @@
+# Flutter
+code/client/.dart_tool/
+code/client/.flutter-plugins
+code/client/.flutter-plugins-dependencies
+code/client/.packages
+code/client/.pub-cache/
+code/client/.pub/
+code/client/build/
+code/client/.ios/
+code/client/.android/
+code/client/*.iml
+code/client/.idea/
+code/client/.vscode/
+
+# Rust
+code/server/target/
+code/server/Cargo.lock
+code/server/**/*.rs.bk
+
+# Node
+code/server/node_modules/
+code/server/package-lock.json
+code/server/dist/
+
+# Tauri
+code/server/src-tauri/target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+

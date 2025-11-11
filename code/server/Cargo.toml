@@ -1,0 +1,33 @@
+[package]
+name = "macro-pad-server"
+version = "1.0.0"
+description = "Macro Pad Virtual - Servidor Desktop"
+authors = ["Macro Pad Team"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["system-tray", "clipboard-all"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.20", features = [] }
+futures-util = "0.3"
+rand = "0.8"
+uuid = { version = "1.0", features = ["v4"] }
+chrono = "0.4"
+env_logger = "0.10"
+log = "0.4"
+
+# Simulação de teclado/mouse
+rdev = "0.4"
+
+[features]
+# This feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+

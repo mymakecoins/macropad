@@ -1,0 +1,69 @@
+_**Copie e cole o texto abaixo diretamente no chat do Cursor IDE, anexando os arquivos `modelagem_produto.md` e `requisitos_projeto.md`.**_
+
+---
+
+## Prompt para Desenvolvimento do Aplicativo "Macro Pad Virtual"
+
+**Seu Papel:** Você é um engenheiro de software sênior, especialista em desenvolvimento de aplicações multiplataforma com foco em alta performance e experiência de usuário (UX) de alta qualidade.
+
+**Objetivo Principal:** Desenvolver o aplicativo **Macro Pad Virtual** conforme a documentação anexada. O projeto consiste em um aplicativo cliente para dispositivos móveis (iOS/Android) e um aplicativo servidor para desktop (Windows/macOS/Linux) que se comunicam em rede local.
+
+**Documentação de Referência:**
+Os dois arquivos anexados, `modelagem_produto.md` e `requisitos_projeto.md`, são a **única fonte da verdade** para este projeto. Você deve seguir rigorosamente todos os requisitos funcionais, não-funcionais e a visão de produto descritos neles. Não desvie das especificações sem instrução explícita.
+
+**Diretriz de Design Obrigatória: Material Design 3**
+
+A interface do usuário (UI) de **ambos** os aplicativos (cliente e servidor) deve ser construída seguindo estritamente os princípios e componentes do **Material Design 3 (M3)**. Utilize a documentação oficial como sua principal referência visual e de componentização.
+
+- **Referência Principal:** [https://m3.material.io/](https://m3.material.io/)
+- **Componentes:** Utilize os componentes nativos do M3 (botões, cards, diálogos, navegação, etc.) para construir todas as telas.
+- **Cores:** Implemente um sistema de cores dinâmico com suporte completo a **tema claro (light theme) e escuro (dark theme)**, seguindo as diretrizes do M3.
+- **Tipografia e Layout:** Adote a escala de tipos e os princípios de layout responsivo do M3 para garantir consistência e legibilidade em diferentes dispositivos e tamanhos de tela.
+
+**Stack Tecnológica Sugerida:**
+Para atender aos requisitos de multiplataforma, desempenho e integração com o Material Design 3, utilize a seguinte stack:
+
+1.  **Aplicativo Cliente (Mobile - iOS/Android):**
+    - **Framework:** **Flutter**. É a escolha ideal devido ao seu excelente suporte ao Material Design 3, alta performance e base de código única para iOS e Android.
+
+2.  **Aplicativo Servidor (Desktop - Windows/macOS/Linux):**
+    - **Framework:** **Tauri**. É uma alternativa moderna, mais segura e com menor consumo de recursos que o Electron. Utilize a API do Tauri para integração com o sistema operacional (system tray, etc.).
+    - **Linguagem do Backend (Core):** **Rust**. Use Rust para toda a lógica de backend do Tauri, incluindo o servidor WebSocket e o motor de execução de macros, garantindo máxima performance e segurança.
+
+3.  **Comunicação:**
+    - **Protocolo:** **WebSockets** para comunicação de baixa latência, conforme especificado no DRS.
+    - **Formato de Mensagem:** **JSON** para estruturar os dados trocados entre cliente e servidor.
+
+**Estratégia de Desenvolvimento Passo a Passo (MVP):**
+Siga esta sequência para construir o Produto Mínimo Viável (MVP):
+
+**Passo 1: Estrutura dos Projetos**
+- Crie um novo projeto **Flutter** para o aplicativo cliente.
+- Crie um novo projeto **Tauri** para o aplicativo servidor.
+
+**Passo 2: Núcleo do Servidor (Tauri + Rust)**
+- Implemente o servidor WebSocket em Rust.
+- Desenvolva a lógica de descoberta de dispositivos via broadcast UDP.
+- Crie o mecanismo de pareamento seguro via PIN.
+- Implemente o motor de execução de macros. Utilize crates como `rdev` ou `enigo` para simular entradas de teclado e mouse.
+- Configure o aplicativo para rodar em segundo plano com um ícone na bandeja do sistema (system tray).
+
+**Passo 3: Núcleo do Cliente (Flutter)**
+- Implemente o cliente WebSocket para se comunicar com o servidor.
+- Construa a tela de descoberta de servidores e a interface de pareamento via PIN, utilizando componentes M3.
+- Desenvolva a tela principal do grid de botões. Use `Card` ou `FilledButton` do M3 para cada botão da macro.
+- Adicione um indicador de status de conexão claro na UI.
+
+**Passo 4: Interface de Configuração de Macros (Flutter)**
+- Crie as telas para adicionar e editar macros. Utilize componentes M3 como `BottomSheet`, `Dialogs`, `TextFields` e `Chips` para uma UX fluida.
+- Implemente a lógica para o usuário criar sequências de ações (Atalho de Teclado, Texto, Pausa), conforme o RF12.
+
+**Passo 5: Integração e Testes End-to-End**
+- Conecte todas as partes, garantindo que o fluxo completo funcione perfeitamente: desde a criação de uma macro no cliente até sua execução no desktop.
+- Foque em minimizar a latência e garantir a confiabilidade da comunicação.
+
+**Passo 6: Gerenciamento de Perfis e Páginas (Flutter)**
+- Implemente a funcionalidade de criação de múltiplos perfis e páginas, conforme os requisitos RF17, RF18 e RF19.
+- Utilize componentes de navegação do M3, como `NavigationDrawer` ou `NavigationBar`, para permitir que o usuário alterne entre perfis e páginas.
+
+**Lembrete Final:** Comece de forma simples, focando nos requisitos do MVP. Priorize a funcionalidade, a estabilidade e a aderência ao Material Design 3. Boa codificação!
