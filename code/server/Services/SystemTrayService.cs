@@ -12,16 +12,21 @@ public class SystemTrayService : IHostedService
 {
     private readonly ILogger<SystemTrayService> _logger;
     private readonly IHostApplicationLifetime _applicationLifetime;
+    private readonly NetworkInfoService _networkInfoService;
 #if WINDOWS
     private NotifyIcon? _notifyIcon;
     private Thread? _uiThread;
 #endif
     private bool _disposed = false;
 
-    public SystemTrayService(ILogger<SystemTrayService> logger, IHostApplicationLifetime applicationLifetime)
+    public SystemTrayService(
+        ILogger<SystemTrayService> logger, 
+        IHostApplicationLifetime applicationLifetime,
+        NetworkInfoService networkInfoService)
     {
         _logger = logger;
         _applicationLifetime = applicationLifetime;
+        _networkInfoService = networkInfoService;
     }
 
     public Task StartAsync(CancellationToken cancellationToken)
@@ -34,15 +39,44 @@ public class SystemTrayService : IHostedService
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            var serverAddress = _networkInfoService.GetFormattedServerAddress();
+            var serverIp = _networkInfoService.GetLocalIpAddress();
+
             _notifyIcon = new NotifyIcon
             {
                 Icon = System.Drawing.SystemIcons.Application,
-                Text = "Macro Pad Server",
+                Text = $"Macro Pad Server - {serverAddress}",
                 Visible = true
             };
 
             var contextMenu = new ContextMenuStrip();
             
+            // Exibir informações do servidor
+            var serverInfoItem = new ToolStripMenuItem($"IP do Servidor: {serverAddress}")
+            {
+                Enabled = false,
+                Font = new System.Drawing.Font(SystemFonts.DefaultFont, System.Drawing.FontStyle.Bold)
+            };
+            contextMenu.Items.Add(serverInfoItem);
+
+            // Item para copiar IP
+            var copyIpItem = new ToolStripMenuItem("Copiar IP");
+            copyIpItem.Click += (sender, e) =>
+            {
+                try
+                {
+                    Clipboard.SetText(serverAddress);
+                    _logger.LogInformation("IP copiado para área de transferência: {Address}", serverAddress);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Erro ao copiar IP para área de transferência");
+                }
+            };
+            contextMenu.Items.Add(copyIpItem);
+
+            contextMenu.Items.Add(new ToolStripSeparator());
+
             var showItem = new ToolStripMenuItem("Mostrar");
             showItem.Click += (sender, e) =>
             {

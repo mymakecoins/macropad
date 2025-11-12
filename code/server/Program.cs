@@ -19,9 +19,29 @@ public class Program
             .ConfigureServices((hostContext, services) =>
             {
                 services.AddSingleton<MacroEngine>();
-                services.AddHostedService<SystemTrayService>();
-                services.AddHostedService<DiscoveryService>();
+                services.AddSingleton<ConnectionManager>();
+                
+                // Serviço de informações de rede
+                services.AddSingleton<NetworkInfoService>();
+                
+                // Serviço de descoberta (deve ser singleton para compartilhar PINs)
+                services.AddSingleton<DiscoveryService>();
+                
+                // Serviço de QR Code (depende de DiscoveryService e NetworkInfoService)
+                services.AddSingleton<IQrCodeService, QrCodeService>();
+                
+                // Serviços de transporte
                 services.AddHostedService<WebSocketService>();
+                services.AddHostedService<UsbSerialService>();
+                
+                // Serviço de inicialização que registra os transportes
+                services.AddHostedService<TransportInitializerService>();
+                
+                // Serviço HTTP para servir QR Code
+                services.AddHostedService<QrCodeHttpService>();
+                
+                // Outros serviços
+                services.AddHostedService<SystemTrayService>();
             })
             .ConfigureLogging(logging =>
             {

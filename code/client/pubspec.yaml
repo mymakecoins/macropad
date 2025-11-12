@@ -19,6 +19,7 @@ dependencies:
   
   # Comunicação
   web_socket_channel: ^2.4.0
+  usb_serial: ^0.5.0
   
   # Rede e descoberta
   network_info_plus: ^5.0.1
@@ -26,6 +27,7 @@ dependencies:
   # UI e utilitários
   flutter_svg: ^2.0.9
   image_picker: ^1.0.7
+  mobile_scanner: ^5.2.3
   
   # Ícones
   cupertino_icons: ^1.0.6

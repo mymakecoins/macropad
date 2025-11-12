@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/connection_provider.dart';
 import '../models/connection_status.dart';
+import '../models/connection_mode.dart';
 
 class ConnectionStatusIndicator extends StatelessWidget {
   const ConnectionStatusIndicator({super.key});
@@ -12,6 +13,7 @@ class ConnectionStatusIndicator extends StatelessWidget {
       builder: (context, connectionProvider, _) {
         final status = connectionProvider.status;
         final server = connectionProvider.connectedServer;
+        final mode = connectionProvider.connectionMode;
 
         Color statusColor;
         IconData statusIcon;
@@ -21,9 +23,15 @@ class ConnectionStatusIndicator extends StatelessWidget {
           case ConnectionStatus.connected:
             statusColor = Colors.green;
             statusIcon = Icons.check_circle;
-            statusText = server != null 
-                ? 'Conectado a ${server.name}' 
-                : 'Conectado ao PC';
+            if (server != null) {
+              if (mode == ConnectionMode.direct && server.ipAddress.isNotEmpty) {
+                statusText = 'Conectado via IP: ${server.ipAddress}:${server.port}';
+              } else {
+                statusText = 'Conectado a ${server.name}';
+              }
+            } else {
+              statusText = 'Conectado ao PC';
+            }
             break;
           case ConnectionStatus.connecting:
           case ConnectionStatus.discovering:
