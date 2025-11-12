@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/connection_provider.dart';
+import '../config/app_config.dart';
 
 class ManualConnectionScreen extends StatefulWidget {
   const ManualConnectionScreen({super.key});
@@ -10,8 +11,8 @@ class ManualConnectionScreen extends StatefulWidget {
 }
 
 class _ManualConnectionScreenState extends State<ManualConnectionScreen> {
-  final _ipController = TextEditingController();
-  final _portController = TextEditingController(text: '8765');
+  final _ipController = TextEditingController(text: AppConfig.defaultServerHost);
+  final _portController = TextEditingController(text: AppConfig.defaultServerPort.toString());
   final _pinController = TextEditingController();
 
   @override
@@ -47,17 +48,17 @@ class _ManualConnectionScreenState extends State<ManualConnectionScreen> {
               controller: _ipController,
               decoration: const InputDecoration(
                 labelText: 'Endereço IP',
-                hintText: '192.168.1.100',
+                hintText: 'localhost',
                 prefixIcon: Icon(Icons.computer),
               ),
-              keyboardType: TextInputType.number,
+              keyboardType: TextInputType.text,
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _portController,
               decoration: const InputDecoration(
                 labelText: 'Porta',
-                hintText: '8765',
+                hintText: '8766',
                 prefixIcon: Icon(Icons.numbers),
               ),
               keyboardType: TextInputType.number,
