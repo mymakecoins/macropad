@@ -1,10 +1,10 @@
-# Macro Pad Virtual - Servidor Desktop (.NET 9)
+# Macro Pad Virtual - Servidor Desktop (.NET 8)
 
-Aplicativo servidor para Windows, Linux e macOS desenvolvido com .NET 9 Worker Service.
+Aplicativo servidor para Windows, Linux e macOS desenvolvido com .NET 8 Worker Service.
 
 ## Requisitos
 
-- .NET 9 SDK ou superior
+- .NET 8 SDK ou superior
 - Permissões de acessibilidade do sistema operacional (para simulação de teclado/mouse)
 - Para Linux: `xdotool` instalado (`sudo apt-get install xdotool` ou equivalente)
 

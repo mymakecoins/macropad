@@ -8,7 +8,7 @@ Sistema completo de Macro Pad Virtual composto por um aplicativo cliente (mobile
 macro-pad/
 ├── code/
 │   ├── client/          # Aplicativo Flutter (iOS/Android)
-│   └── server/          # Aplicativo Tauri (Windows/macOS/Linux)
+│   └── server/          # Aplicativo .NET Worker Service (Windows/macOS/Linux)
 └── docs/                # Documentação do projeto
 ```
 
@@ -20,9 +20,9 @@ macro-pad/
 - iOS 13.0+ ou Android 8.0+
 
 ### Servidor (Desktop)
-- Rust 1.70 ou superior
-- Node.js 18 ou superior
+- .NET 8 SDK ou superior
 - Windows 10+, macOS 10.14+, ou Linux (Ubuntu 20.04+)
+- Para Linux: `xdotool` instalado (`sudo apt-get install xdotool` ou equivalente)
 
 ## Instalação e Execução
 
@@ -38,9 +38,9 @@ flutter run
 
 ```bash
 cd code/server
-npm install
-cargo build
-npm run dev
+dotnet restore
+dotnet build
+dotnet run
 ```
 
 ## Funcionalidades Implementadas
