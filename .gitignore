@@ -39,3 +39,6 @@ Thumbs.db
 # Logs
 *.log
 
+
+# Pasta de documentos do projeto
+/docs
