@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../services/settings_service.dart';
-import '../providers/connection_provider.dart';
 import 'connection_mode_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -196,7 +195,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildThemeSelector(BuildContext context, SettingsService settingsService) {
     final currentTheme = settingsService.themeMode;
-    String themeText;
+    String themeText = 'Sistema';
     switch (currentTheme) {
       case ThemeMode.light:
         themeText = 'Claro';

@@ -22,6 +22,9 @@ class UsbSerialService implements TransportService {
   ConnectionStatus _status = ConnectionStatus.disconnected;
   @override
   ConnectionStatus get status => _status;
+  
+  @override
+  bool get isConnected => status == ConnectionStatus.connected;
 
   Timer? _reconnectTimer;
   String? _lastPortName;
@@ -66,7 +69,10 @@ class UsbSerialService implements TransportService {
       }
 
       // Criar porta serial
-      _port = await UsbSerial.create(targetDevice);
+      _port = await UsbSerial.create(
+        targetDevice.vid ?? 0,
+        targetDevice.pid ?? 0,
+      );
       
       if (_port == null) {
         _updateStatus(ConnectionStatus.error);

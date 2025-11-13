@@ -144,8 +144,7 @@ class _QrCodeScannerScreenState extends State<QrCodeScannerScreen> {
     });
 
     final success = await connectionProvider.connectManually(
-      qrData.server.ip,
-      qrData.server.port,
+      '${qrData.server.ip}:${qrData.server.port}',
       pin: pin,
     );
 

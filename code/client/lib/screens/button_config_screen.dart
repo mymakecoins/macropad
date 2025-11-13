@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/button_config.dart';
-import '../models/action.dart';
+import '../models/action.dart' as models;
 import '../models/action_type.dart';
 import '../providers/profile_provider.dart';
 import '../widgets/macro_button.dart';
@@ -28,7 +28,7 @@ class _ButtonConfigScreenState extends State<ButtonConfigScreen> {
   late TextEditingController _labelController;
   late String? _selectedIconName;
   late Color _selectedColor;
-  late List<Action> _actions;
+  late List<models.Action> _actions;
 
   @override
   void initState() {
@@ -242,7 +242,7 @@ class _ButtonConfigScreenState extends State<ButtonConfigScreen> {
     }
   }
 
-  String _getActionDescription(Action action) {
+  String _getActionDescription(models.Action action) {
     switch (action.type) {
       case ActionType.keyboardShortcut:
         final keys = action.parameters['keys'] as List<dynamic>?;
@@ -256,6 +256,8 @@ class _ButtonConfigScreenState extends State<ButtonConfigScreen> {
         return action.parameters['command'] as String? ?? '';
       case ActionType.navigateToPage:
         return action.parameters['pageId'] as String? ?? '';
+      default:
+        return '';
     }
   }
 
@@ -420,8 +422,8 @@ class _ButtonConfigScreenState extends State<ButtonConfigScreen> {
 }
 
 class _AddActionDialog extends StatefulWidget {
-  final Action? action;
-  final Function(Action) onActionAdded;
+  final models.Action? action;
+  final Function(models.Action) onActionAdded;
 
   const _AddActionDialog({
     this.action,
@@ -560,7 +562,7 @@ class _AddActionDialogState extends State<_AddActionDialog> {
   void _saveAction() {
     if (_selectedType == null) return;
 
-    final action = Action(
+    final action = models.Action(
       id: widget.action?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
       type: _selectedType!,
       parameters: Map<String, dynamic>.from(_parameters),

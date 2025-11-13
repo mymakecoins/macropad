@@ -17,7 +17,11 @@ class WebSocketService implements TransportService {
   Stream<Map<String, dynamic>> get messageStream => _messageController.stream;
 
   ConnectionStatus _status = ConnectionStatus.disconnected;
+  @override
   ConnectionStatus get status => _status;
+  
+  @override
+  bool get isConnected => status == ConnectionStatus.connected;
 
   Timer? _reconnectTimer;
   String? _lastServerAddress;
