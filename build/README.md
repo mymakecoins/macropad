@@ -125,3 +125,4 @@ sudo apt-get install -f
 - O build do servidor cria uma versão self-contained do .NET (inclui todas as dependências)
 - O build do cliente gera um APK de release assinado com chave de debug (para produção, configure assinatura adequada)
 
+

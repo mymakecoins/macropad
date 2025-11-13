@@ -81,3 +81,4 @@ Alguns pacotes Flutter têm versões mais novas disponíveis, mas não são atua
 
 Os instaladores (`server.deb` e `client.apk`) são gerados com sucesso e estão prontos para uso, mesmo com esses warnings presentes.
 
+

@@ -38,3 +38,4 @@ echo "   - client.apk"
 echo ""
 ls -lh "$BUILD_DIR"/*.{deb,apk} 2>/dev/null || true
 
+
