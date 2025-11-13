@@ -126,3 +126,4 @@ sudo apt-get install -f
 - O build do cliente gera um APK de release assinado com chave de debug (para produção, configure assinatura adequada)
 
 
+
