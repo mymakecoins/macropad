@@ -210,12 +210,17 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     final connectionProvider = context.read<ConnectionProvider>();
     final success = await connectionProvider.connectToServer(server);
 
-    if (!success && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Falha ao conectar ao servidor'),
-        ),
-      );
+    if (context.mounted) {
+      if (success) {
+        // Retornar true para indicar conexão bem-sucedida
+        Navigator.of(context).pop(true);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Falha ao conectar ao servidor'),
+          ),
+        );
+      }
     }
   }
 }

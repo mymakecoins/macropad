@@ -14,6 +14,7 @@ public class ServerInfo
     public string Ip { get; set; } = string.Empty;
 
     [JsonPropertyName("port")]
-    public ushort Port { get; set; }
+    public int Port { get; set; }
 }
+
 

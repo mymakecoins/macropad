@@ -107,7 +107,8 @@ class _DirectConnectionScreenState extends State<DirectConnectionScreen> {
       });
 
       if (success) {
-        Navigator.of(context).pop();
+        // Retornar true para indicar conexão bem-sucedida
+        Navigator.of(context).pop(true);
       } else {
         setState(() {
           _ipError = 'Falha ao conectar ao servidor. Verifique o IP e a porta.';
@@ -249,4 +250,5 @@ class _DirectConnectionScreenState extends State<DirectConnectionScreen> {
     );
   }
 }
+
 

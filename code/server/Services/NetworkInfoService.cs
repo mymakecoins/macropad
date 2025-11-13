@@ -144,3 +144,4 @@ public class ServerNetworkInfo
     public string FormattedAddress { get; set; } = string.Empty;
 }
 
+

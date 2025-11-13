@@ -35,3 +35,4 @@ public class QrCodeUpdatedEventArgs : EventArgs
     public string Pin { get; set; } = string.Empty;
 }
 
+

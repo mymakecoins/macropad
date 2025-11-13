@@ -20,3 +20,4 @@ public class PageConfig
     public List<ButtonConfig> Buttons { get; set; } = new();
 }
 
+

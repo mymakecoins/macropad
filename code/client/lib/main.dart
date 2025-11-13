@@ -2,14 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/connection_provider.dart';
 import 'providers/profile_provider.dart';
+import 'services/settings_service.dart';
 import 'screens/home_screen.dart';
+import 'screens/welcome_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MacroPadApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // Verificar se é primeira execução
+  final prefs = await SharedPreferences.getInstance();
+  final isFirstRun = prefs.getBool('first_run') ?? true;
+  
+  runApp(MacroPadApp(isFirstRun: isFirstRun));
 }
 
 class MacroPadApp extends StatelessWidget {
-  const MacroPadApp({super.key});
+  final bool isFirstRun;
+  
+  const MacroPadApp({super.key, required this.isFirstRun});
 
   @override
   Widget build(BuildContext context) {
@@ -17,26 +28,31 @@ class MacroPadApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ConnectionProvider()),
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsService()),
       ],
-      child: MaterialApp(
-        title: 'Macro Pad Virtual',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.deepPurple,
-            brightness: Brightness.light,
-          ),
-        ),
-        darkTheme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.deepPurple,
-            brightness: Brightness.dark,
-          ),
-        ),
-        themeMode: ThemeMode.system,
-        home: const HomeScreen(),
+      child: Consumer<SettingsService>(
+        builder: (context, settingsService, _) {
+          return MaterialApp(
+            title: 'Macro Pad Virtual',
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              useMaterial3: true,
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Colors.deepPurple,
+                brightness: Brightness.light,
+              ),
+            ),
+            darkTheme: ThemeData(
+              useMaterial3: true,
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Colors.deepPurple,
+                brightness: Brightness.dark,
+              ),
+            ),
+            themeMode: settingsService.themeMode,
+            home: isFirstRun ? const WelcomeScreen() : const HomeScreen(),
+          );
+        },
       ),
     );
   }

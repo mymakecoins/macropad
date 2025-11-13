@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       x:Class="MacroPadServer.Views.QRCodeWindow"
+       Title="Macro Pad Server - QR Code de Pareamento"
+       Width="500" Height="700"
+       MinWidth="450" MinHeight="600"
+       WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20">
+        <!-- QR Code Display -->
+        <Border Grid.Row="0" Background="White" Padding="20" CornerRadius="8" Margin="0,0,0,20">
+            <Grid>
+                <Image x:Name="QRCodeImage" Stretch="Uniform" MaxWidth="300" MaxHeight="300" HorizontalAlignment="Center"/>
+                <!-- Timer Badge -->
+                <Border x:Name="TimerBadge" Background="#0078D4" Padding="8,4" CornerRadius="12" 
+                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                    <TextBlock x:Name="TimerText" Text="5:00" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Info Card -->
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="16" CornerRadius="8" Margin="0,0,0,20">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="*,*">
+                    <TextBlock Grid.Column="0" Text="Nome do Servidor:" FontSize="12" Foreground="#666666"/>
+                    <TextBlock x:Name="ServerNameText" Grid.Column="1" Text="Meu Computador" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,*">
+                    <TextBlock Grid.Column="0" Text="Endereço IP:" FontSize="12" Foreground="#666666"/>
+                    <TextBlock x:Name="ServerIpText" Grid.Column="1" Text="192.168.1.100" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas" HorizontalAlignment="Right"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,*">
+                    <TextBlock Grid.Column="0" Text="Porta:" FontSize="12" Foreground="#666666"/>
+                    <TextBlock x:Name="ServerPortText" Grid.Column="1" Text="8766" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas" HorizontalAlignment="Right"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,*">
+                    <TextBlock Grid.Column="0" Text="PIN Temporário:" FontSize="12" Foreground="#666666"/>
+                    <TextBlock x:Name="PinText" Grid.Column="1" Text="123456" FontSize="16" FontWeight="Bold" Foreground="#0078D4" FontFamily="Consolas" HorizontalAlignment="Right"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Instructions -->
+        <Border Grid.Row="2" Background="#E3F2FD" Padding="16" CornerRadius="8" Margin="0,0,0,20">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Como conectar:" FontSize="14" FontWeight="SemiBold" Foreground="#1976D2"/>
+                <StackPanel Spacing="4" Margin="20,8,0,0">
+                    <TextBlock Text="1. Abra o app Macro Pad no seu dispositivo móvel" FontSize="12" Foreground="#424242"/>
+                    <TextBlock Text="2. Selecione 'Escanear QR Code'" FontSize="12" Foreground="#424242"/>
+                    <TextBlock Text="3. Aponte a câmera para este QR Code" FontSize="12" Foreground="#424242"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Actions -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+            <Button x:Name="CopyButton" Content="Copiar Informações" Width="200"/>
+            <Button x:Name="RegenerateButton" Content="Regenerar QR Code" Width="200"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

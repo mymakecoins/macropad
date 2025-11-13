@@ -151,8 +151,8 @@ class _QrCodeScannerScreenState extends State<QrCodeScannerScreen> {
 
     if (mounted) {
       if (success) {
-        // Navegar de volta se conectado com sucesso
-        Navigator.of(context).pop(true);
+        // Navegar para a tela principal se conectado com sucesso
+        Navigator.of(context).popUntil((route) => route.isFirst);
       } else {
         setState(() {
           _isProcessing = false;
@@ -196,12 +196,13 @@ class _QrCodeScannerScreenState extends State<QrCodeScannerScreen> {
             ),
 
           // Instruções
-          if (!_isProcessing)
+          if (!_isProcessing && !_hasScanned)
             Positioned(
               bottom: 32,
               left: 16,
               right: 16,
               child: Card(
+                elevation: 4,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -229,20 +230,57 @@ class _QrCodeScannerScreenState extends State<QrCodeScannerScreen> {
                 ),
               ),
             ),
+          
+          // Estado de QR Code detectado
+          if (_hasScanned && !_isProcessing)
+            Positioned(
+              bottom: 32,
+              left: 16,
+              right: 16,
+              child: Card(
+                elevation: 4,
+                color: Theme.of(context).colorScheme.primaryContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.check_circle,
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          'QR Code detectado! Processando...',
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimaryContainer,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
 
           // Loading durante processamento
           if (_isProcessing)
             Container(
               color: Colors.black54,
-              child: const Center(
+              child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 16),
+                    const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
+                    const SizedBox(height: 16),
                     Text(
-                      'Processando QR Code...',
-                      style: TextStyle(color: Colors.white),
+                      _hasScanned ? 'Conectando ao servidor...' : 'Processando QR Code...',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                      ),
                     ),
                   ],
                 ),

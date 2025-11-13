@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/connection_provider.dart';
 import '../models/connection_status.dart';
-import 'discovery_screen.dart';
+import 'connection_mode_screen.dart';
 import 'grid_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -16,7 +16,7 @@ class HomeScreen extends StatelessWidget {
 
         if (status == ConnectionStatus.disconnected || 
             status == ConnectionStatus.error) {
-          return const DiscoveryScreen();
+          return const ConnectionModeScreen();
         }
 
         return const GridScreen();
