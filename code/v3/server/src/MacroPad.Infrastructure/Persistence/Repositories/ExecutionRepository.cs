@@ -31,7 +31,9 @@ public sealed class ExecutionRepository(MacroPadDbContext db) : IExecutionReposi
     }
 
     public async Task<IReadOnlyList<ExecutionRecord>> FindNonTerminalAsync(CancellationToken ct) =>
-        (await db.Executions.AsNoTracking().Where(x => x.Status < (int)ExecutionStatus.Completed).ToListAsync(ct))
+        (await db.Executions.AsNoTracking()
+            .Where(x => x.Status == (int)ExecutionStatus.Accepted || x.Status == (int)ExecutionStatus.Started)
+            .ToListAsync(ct))
         .Select(x => ToRecord(x)!).ToArray();
 
     private static ExecutionEntity ToEntity(ExecutionRecord record) => new()

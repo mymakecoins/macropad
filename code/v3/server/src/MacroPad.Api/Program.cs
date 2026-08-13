@@ -12,6 +12,7 @@ using MacroPad.Application.Execution;
 using MacroPad.Infrastructure.Persistence;
 using MacroPad.Infrastructure.Security;
 using MacroPad.Infrastructure.Execution;
+using MacroPad.Infrastructure.Recovery;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -31,6 +32,8 @@ builder.Services.AddSingleton<BoundedSerialExecutionQueue>();
 builder.Services.AddSingleton<IExecutionQueue>(sp => sp.GetRequiredService<BoundedSerialExecutionQueue>());
 builder.Services.AddSingleton<IExecutionSink, FakeExecutionSink>();
 builder.Services.AddSingleton<IInputExecutor, FakeInputExecutor>();
+builder.Services.AddScoped<ExecutionRecoveryService>();
+builder.Services.AddScoped<ExecutionRetentionService>();
 builder.Services.AddScoped<RequestExecutionHandler>();
 builder.Services.AddScoped<ExecutionWorker>();
 builder.Services.AddHostedService<ExecutionHostedService>();
@@ -49,6 +52,10 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<MacroPadDbContext>();
     await db.Database.MigrateAsync();
     await db.ApplyOperationalPragmasAsync();
+    await scope.ServiceProvider.GetRequiredService<ExecutionRecoveryService>()
+        .RecoverAsync(CancellationToken.None);
+    await scope.ServiceProvider.GetRequiredService<ExecutionRetentionService>()
+        .PruneAsync(CancellationToken.None);
     var seed = await scope.ServiceProvider.GetRequiredService<DevelopmentDeviceSeeder>()
         .SeedAsync(db, app.Environment.EnvironmentName, CancellationToken.None,
             app.Configuration["Development:Token"]);
