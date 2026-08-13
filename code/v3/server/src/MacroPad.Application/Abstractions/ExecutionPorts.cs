@@ -16,3 +16,10 @@ public interface IExecutionQueue
 {
     ValueTask<bool> EnqueueAsync(ExecutionJob job, CancellationToken ct);
 }
+
+public sealed record InputExecutionMetadata(Guid DeviceId, Guid RequestId, Guid MacroId, string ActionType);
+
+public interface IExecutionSink
+{
+    Task SendAsync(InputExecutionMetadata metadata, CancellationToken ct);
+}

@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\MacroPad.Application\MacroPad.Application.csproj" />
+    <ProjectReference Include="..\..\src\MacroPad.Infrastructure\MacroPad.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

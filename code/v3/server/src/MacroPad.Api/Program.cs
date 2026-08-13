@@ -1,15 +1,21 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 using MacroPad.Api.Authentication;
 using MacroPad.Api.Endpoints;
+using MacroPad.Api;
 using MacroPad.Application.Abstractions;
 using MacroPad.Application.Access;
 using MacroPad.Application.Configuration;
+using MacroPad.Application.Execution;
 using MacroPad.Infrastructure.Persistence;
 using MacroPad.Infrastructure.Security;
+using MacroPad.Infrastructure.Execution;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
 builder.Services.AddAuthorization(options =>
     options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 builder.Services.AddAuthentication("Bearer")
@@ -17,6 +23,17 @@ builder.Services.AddAuthentication("Bearer")
 builder.Services.AddDbContext<MacroPadDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("MacroPad") ?? "Data Source=macropad.db"));
 builder.Services.AddScoped<IConfigurationRepository, ConfigurationRepository>();
+builder.Services.AddScoped<ExecutionRepository>();
+builder.Services.AddScoped<IMacroRepository>(sp => sp.GetRequiredService<ExecutionRepository>());
+builder.Services.AddScoped<IExecutionRepository>(sp => sp.GetRequiredService<ExecutionRepository>());
+builder.Services.AddSingleton<IClock, MacroPad.Application.Execution.SystemClock>();
+builder.Services.AddSingleton<BoundedSerialExecutionQueue>();
+builder.Services.AddSingleton<IExecutionQueue>(sp => sp.GetRequiredService<BoundedSerialExecutionQueue>());
+builder.Services.AddSingleton<IExecutionSink, FakeExecutionSink>();
+builder.Services.AddSingleton<IInputExecutor, FakeInputExecutor>();
+builder.Services.AddScoped<RequestExecutionHandler>();
+builder.Services.AddScoped<ExecutionWorker>();
+builder.Services.AddHostedService<ExecutionHostedService>();
 builder.Services.AddScoped<IDeviceTokenStore, DeviceTokenStore>();
 builder.Services.AddSingleton<TokenHasher>();
 builder.Services.AddSingleton<DevelopmentDeviceSeeder>();
@@ -43,6 +60,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapHealthEndpoints();
 app.MapConfigurationEndpoints();
+app.MapExecutionEndpoints();
 app.MapGet("/", () => Results.Ok(new { service = "macropad" })).RequireAuthorization();
 app.MapGet("/openapi/v1.json", () => Results.Json(new
 {
