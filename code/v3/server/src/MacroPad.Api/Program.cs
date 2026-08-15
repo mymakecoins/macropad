@@ -19,9 +19,11 @@ using MacroPad.Infrastructure.Desktop.ViewModels;
 
 using MacroPad.Application.Maintenance;
 using MacroPad.Application.Security;
+using MacroPad.Application.Telemetry;
 using MacroPad.Api.Services;
 using MacroPad.Api.Middleware;
 
+var serverStartTime = DateTimeOffset.UtcNow;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
@@ -39,6 +41,9 @@ builder.Services.AddSingleton(sp => new ClientIpRateLimiter(
     sp.GetRequiredService<IClock>()));
 
 builder.Services.AddScoped<IConfigurationRepository, ConfigurationRepository>();
+builder.Services.AddScoped<DeviceRepository>();
+builder.Services.AddScoped<IDeviceRepository>(sp => sp.GetRequiredService<DeviceRepository>());
+builder.Services.AddScoped<IDeviceTokenStore>(sp => sp.GetRequiredService<DeviceRepository>());
 
 builder.Services.AddScoped<ExecutionRepository>();
 builder.Services.AddScoped<IMacroRepository>(sp => sp.GetRequiredService<ExecutionRepository>());
@@ -50,6 +55,15 @@ builder.Services.AddScoped(sp => new PurgeExpiredDataHandler(
     sp.GetRequiredService<IAuditRepository>(),
     sp.GetRequiredService<IClock>(),
     sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<DataRetentionOptions>>().Value));
+
+builder.Services.AddScoped(sp => new GetServerTelemetryHandler(
+    sp.GetRequiredService<ILinuxSessionDetector>(),
+    sp.GetRequiredService<IExecutionQueue>(),
+    sp.GetRequiredService<IDeviceRepository>(),
+    sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<DataRetentionOptions>>().Value,
+    sp.GetRequiredService<IClock>(),
+    serverStartTime));
+
 
 builder.Services.AddSingleton<IClock, MacroPad.Application.Execution.SystemClock>();
 builder.Services.AddSingleton<BoundedSerialExecutionQueue>();

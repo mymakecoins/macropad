@@ -8,9 +8,14 @@ public sealed class BoundedSerialExecutionQueue : IExecutionQueue, IAsyncEnumera
 {
     private readonly Channel<ExecutionJob> channel;
 
+    public int Capacity { get; }
+    public int Count => channel.Reader.Count;
+    public bool IsFull => Count >= Capacity;
+
     public BoundedSerialExecutionQueue(int capacity = 100)
     {
         if (capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
+        Capacity = capacity;
         channel = Channel.CreateBounded<ExecutionJob>(new BoundedChannelOptions(capacity)
         {
             SingleReader = true,

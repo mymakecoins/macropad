@@ -14,6 +14,7 @@ public interface IInputExecutor
 
 public interface IExecutionQueue
 {
+    int Count => 0;
     ValueTask<bool> EnqueueAsync(ExecutionJob job, CancellationToken ct);
 }
 
