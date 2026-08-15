@@ -18,7 +18,9 @@ using MacroPad.Infrastructure.Platform.Wayland;
 using MacroPad.Infrastructure.Desktop.ViewModels;
 
 using MacroPad.Application.Maintenance;
+using MacroPad.Application.Security;
 using MacroPad.Api.Services;
+using MacroPad.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -31,7 +33,13 @@ builder.Services.AddDbContext<MacroPadDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("MacroPad") ?? "Data Source=macropad.db"));
 
 builder.Services.Configure<DataRetentionOptions>(builder.Configuration.GetSection("DataRetention"));
+builder.Services.Configure<RateLimitingOptions>(builder.Configuration.GetSection("RateLimiting"));
+builder.Services.AddSingleton(sp => new ClientIpRateLimiter(
+    sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<RateLimitingOptions>>().Value,
+    sp.GetRequiredService<IClock>()));
+
 builder.Services.AddScoped<IConfigurationRepository, ConfigurationRepository>();
+
 builder.Services.AddScoped<ExecutionRepository>();
 builder.Services.AddScoped<IMacroRepository>(sp => sp.GetRequiredService<ExecutionRepository>());
 builder.Services.AddScoped<IExecutionRepository>(sp => sp.GetRequiredService<ExecutionRepository>());
@@ -112,8 +120,10 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseWebSockets();
+app.UseMiddleware<ClientIpRateLimitingMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
+
 
 app.MapHealthEndpoints();
 app.MapConfigurationEndpoints();
