@@ -114,7 +114,7 @@ class _ManualConnectionScreenState extends State<ManualConnectionScreen> {
     }
 
     final connectionProvider = context.read<ConnectionProvider>();
-    final success = await connectionProvider.connectManually(ip, port, pin: pin);
+    final success = await connectionProvider.connectManually(ip, port: port, pin: pin);
 
     if (mounted) {
       if (success) {

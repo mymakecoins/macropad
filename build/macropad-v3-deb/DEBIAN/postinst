@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+echo "✅ Macro Pad v3 Server instalado com sucesso!"
+echo "Para executar via terminal: macropad"
+echo "Para ativar como serviço de segundo plano (systemd):"
+echo "  systemctl --user daemon-reload"
+echo "  systemctl --user enable --now macropad.service"

@@ -1,0 +1,103 @@
+<Window xmlns="https://github.com/avaloniaui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:controls="using:MacroPadServer.Controls"
+       x:Class="MacroPadServer.Views.MainWindow"
+       Title="Macro Pad Server"
+       Width="600" Height="700"
+       MinWidth="500" MinHeight="600"
+       WindowStartupLocation="CenterScreen">
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="4"/>
+        </Style>
+    </Window.Styles>
+    
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C2C2C" Padding="20" CornerRadius="8,8,0,0">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Macro Pad Server" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Menu Principal" FontSize="14" Foreground="#CCCCCC"/>
+                
+                <!-- Status Card -->
+                <Border Background="#3C3C3C" Padding="12" CornerRadius="6" Margin="0,8,0,0">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Status do Servidor" FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                            <TextBlock x:Name="ClientsCountText" Text="0 clientes conectados" FontSize="11" Foreground="#CCCCCC" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <controls:StatusIndicator x:Name="StatusIndicator" Grid.Column="1" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Menu Items -->
+        <ScrollViewer Grid.Row="1" Margin="0,20,0,0">
+            <StackPanel Spacing="12">
+                <!-- QR Code Card -->
+                <Button x:Name="QRCodeButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="48" Height="48" Background="#0078D4" CornerRadius="8" Margin="0,0,16,0">
+                            <TextBlock Text="QR" FontSize="20" FontWeight="Bold" Foreground="White" 
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Exibir QR Code" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="Gerar QR Code para pareamento rápido" FontSize="12" Foreground="#666666" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <!-- Network Info Card -->
+                <Button x:Name="NetworkInfoButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="48" Height="48" Background="#0078D4" CornerRadius="8" Margin="0,0,16,0">
+                            <TextBlock Text="NET" FontSize="16" FontWeight="Bold" Foreground="White" 
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Informações de Rede" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="Ver IP, porta e interfaces ativas" FontSize="12" Foreground="#666666" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <!-- Settings Card -->
+                <Button x:Name="SettingsButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="48" Height="48" Background="#0078D4" CornerRadius="8" Margin="0,0,16,0">
+                            <TextBlock Text="⚙" FontSize="20" Foreground="White" 
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Configurações" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="Ajustar servidor, segurança e USB" FontSize="12" Foreground="#666666" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Padding="20" Margin="0,20,0,0">
+            <Button x:Name="QuitButton" Content="Encerrar Servidor" 
+                   HorizontalAlignment="Stretch" Background="#D32F2F" Foreground="White"
+                   FontWeight="SemiBold"/>
+        </Border>
+    </Grid>
+</Window>
+

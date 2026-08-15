@@ -1,0 +1,112 @@
+<Window xmlns="https://github.com/avaloniaui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:controls="using:MacroPadServer.Controls"
+       x:Class="MacroPadServer.Views.NetworkInfoWindow"
+       Title="Macro Pad Server - Informações de Rede"
+       Width="600" Height="700"
+       MinWidth="550" MinHeight="600"
+       WindowStartupLocation="CenterScreen">
+    <ScrollViewer Margin="20">
+        <StackPanel Spacing="20">
+            <!-- Main Info Card -->
+            <Border Background="#F5F5F5" Padding="20" CornerRadius="8">
+                <StackPanel Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="40" Height="40" Background="#0078D4" CornerRadius="8">
+                            <TextBlock Text="🌐" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Servidor Ativo" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ServerNameText" Text="Meu Computador" FontSize="12" Foreground="#666666"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,12">
+                            <TextBlock Text="Endereço IP Principal" FontSize="11" Foreground="#666666" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="PrimaryIpText" Text="192.168.1.100" FontSize="16" FontWeight="SemiBold" FontFamily="Consolas"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,12">
+                            <TextBlock Text="Porta WebSocket" FontSize="11" Foreground="#666666" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="WebSocketPortText" Text="8766" FontSize="16" FontWeight="SemiBold" FontFamily="Consolas"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,12">
+                            <TextBlock Text="Porta UDP (Descoberta)" FontSize="11" Foreground="#666666" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="UdpPortText" Text="8765" FontSize="16" FontWeight="SemiBold" FontFamily="Consolas"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,12">
+                            <TextBlock Text="Clientes Conectados" FontSize="11" Foreground="#666666" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="ClientsCountText" Text="0" FontSize="16" FontWeight="SemiBold" Foreground="#0078D4"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button x:Name="CopyIpButton" Content="Copiar Endereço IP" HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Connection Modes -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="Modos de Conexão Disponíveis" FontSize="14" FontWeight="SemiBold"/>
+                
+                <!-- WebSocket Card -->
+                <Border Background="White" Padding="16" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Text="📡" FontSize="24" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Rede (WebSocket)" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="WebSocketAddressText" Text="ws://192.168.1.100:8766" FontSize="12" Foreground="#666666" FontFamily="Consolas" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <controls:StatusIndicator x:Name="WebSocketStatus" Grid.Column="2" Status="connected"/>
+                    </Grid>
+                </Border>
+
+                <!-- USB Serial Card -->
+                <Border Background="White" Padding="16" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Text="🔌" FontSize="24" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="USB Serial" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="UsbSerialInfoText" Text="Baud rate: 115200" FontSize="12" Foreground="#666666" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <controls:StatusIndicator x:Name="UsbSerialStatus" Grid.Column="2" Status="disconnected"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- Network Interfaces -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="Interfaces de Rede Ativas" FontSize="14" FontWeight="SemiBold"/>
+                <Border Background="White" Padding="16" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <ItemsControl x:Name="NetworkInterfacesList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,0,0,8" Background="#F9F9F9" CornerRadius="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding IpAddress}" FontSize="12" Foreground="#666666" FontFamily="Consolas" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Background="#4CAF50" Padding="6,2" CornerRadius="12">
+                                            <TextBlock Text="Ativo" FontSize="10" Foreground="White" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
+

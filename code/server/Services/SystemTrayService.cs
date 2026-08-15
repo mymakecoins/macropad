@@ -12,16 +12,24 @@ public class SystemTrayService : IHostedService
 {
     private readonly ILogger<SystemTrayService> _logger;
     private readonly IHostApplicationLifetime _applicationLifetime;
+    private readonly NetworkInfoService _networkInfoService;
+    private readonly WindowManagerService? _windowManager;
 #if WINDOWS
     private NotifyIcon? _notifyIcon;
     private Thread? _uiThread;
 #endif
     private bool _disposed = false;
 
-    public SystemTrayService(ILogger<SystemTrayService> logger, IHostApplicationLifetime applicationLifetime)
+    public SystemTrayService(
+        ILogger<SystemTrayService> logger, 
+        IHostApplicationLifetime applicationLifetime,
+        NetworkInfoService networkInfoService,
+        WindowManagerService? windowManager = null)
     {
         _logger = logger;
         _applicationLifetime = applicationLifetime;
+        _networkInfoService = networkInfoService;
+        _windowManager = windowManager;
     }
 
     public Task StartAsync(CancellationToken cancellationToken)
@@ -34,21 +42,64 @@ public class SystemTrayService : IHostedService
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            var serverAddress = _networkInfoService.GetFormattedServerAddress();
+            var serverIp = _networkInfoService.GetLocalIpAddress();
+
             _notifyIcon = new NotifyIcon
             {
                 Icon = System.Drawing.SystemIcons.Application,
-                Text = "Macro Pad Server",
+                Text = $"Macro Pad Server - {serverAddress}",
                 Visible = true
             };
 
             var contextMenu = new ContextMenuStrip();
             
+            // Exibir informações do servidor
+            var serverInfoItem = new ToolStripMenuItem($"IP do Servidor: {serverAddress}")
+            {
+                Enabled = false,
+                Font = new System.Drawing.Font(SystemFonts.DefaultFont, System.Drawing.FontStyle.Bold)
+            };
+            contextMenu.Items.Add(serverInfoItem);
+
+            // Item para copiar IP
+            var copyIpItem = new ToolStripMenuItem("Copiar IP");
+            copyIpItem.Click += (sender, e) =>
+            {
+                try
+                {
+                    Clipboard.SetText(serverAddress);
+                    _logger.LogInformation("IP copiado para área de transferência: {Address}", serverAddress);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Erro ao copiar IP para área de transferência");
+                }
+            };
+            contextMenu.Items.Add(copyIpItem);
+
+            contextMenu.Items.Add(new ToolStripSeparator());
+
             var showItem = new ToolStripMenuItem("Mostrar");
             showItem.Click += (sender, e) =>
             {
                 _logger.LogInformation("Mostrar janela");
+                _windowManager?.ShowMainWindow();
             };
             contextMenu.Items.Add(showItem);
+
+            // Adicionar itens de menu rápido
+            var qrCodeItem = new ToolStripMenuItem("Exibir QR Code");
+            qrCodeItem.Click += (sender, e) => _windowManager?.ShowQRCodeWindow();
+            contextMenu.Items.Add(qrCodeItem);
+
+            var networkInfoItem = new ToolStripMenuItem("Informações de Rede");
+            networkInfoItem.Click += (sender, e) => _windowManager?.ShowNetworkInfoWindow();
+            contextMenu.Items.Add(networkInfoItem);
+
+            var settingsItem = new ToolStripMenuItem("Configurações");
+            settingsItem.Click += (sender, e) => _windowManager?.ShowSettingsWindow();
+            contextMenu.Items.Add(settingsItem);
 
             contextMenu.Items.Add(new ToolStripSeparator());
 
@@ -64,6 +115,7 @@ public class SystemTrayService : IHostedService
             _notifyIcon.DoubleClick += (sender, e) =>
             {
                 _logger.LogInformation("Duplo clique no ícone");
+                _windowManager?.ShowMainWindow();
             };
 
             _logger.LogInformation("System Tray iniciado");

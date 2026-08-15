@@ -1,0 +1,12 @@
+Package: macropad-v3-server
+Version: 3.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libc6 (>= 2.38), libssl3 (>= 3.0.0)
+Maintainer: Macro Pad Team <team@macropad.local>
+Description: Macro Pad Server-Centric v3 (Ubuntu 24.04 LTS x64)
+ Servidor local de automacao de macros para estações Linux.
+ Suporta REST API v1, WebSocket v1 em tempo real, pareamento QR Code/PIN,
+ interface desktop Avalonia 12.1 e serviço systemd de usuario com hardening.
+ Operacao 100% local sem elevacao de privilegios.

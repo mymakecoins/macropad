@@ -61,7 +61,7 @@ impl WebSocketServer {
         let ws_stream = accept_async(stream).await?;
         let (mut ws_sender, mut ws_receiver) = ws_stream.split();
 
-        let (tx, mut rx) = mpsc::unbounded_channel::<Message>();
+        let (tx, _rx) = mpsc::unbounded_channel::<Message>();
         let client_id = uuid::Uuid::new_v4().to_string();
         
         {
@@ -118,7 +118,7 @@ impl WebSocketServer {
 
     async fn handle_message_sync(
         message: &HashMap<String, serde_json::Value>,
-        client_id: &str,
+        _client_id: &str,
         macro_engine: &Arc<RwLock<MacroEngine>>,
     ) -> Option<String> {
         let message_type = message.get("type")

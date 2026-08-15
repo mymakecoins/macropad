@@ -42,3 +42,14 @@ Thumbs.db
 
 # Pasta de documentos do projeto
 /docs
+
+# Pasta do prototipo
+/prototype/macro-pad-prototype
+
+# Build e instaladores
+build/*.deb
+build/*.apk
+build/macropad-server-deb/
+build/macropad-v3-deb/usr/lib/macropad/
+code/server/bin/
+code/server/obj/

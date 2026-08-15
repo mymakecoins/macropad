@@ -4,6 +4,8 @@ import '../providers/connection_provider.dart';
 import '../models/connection_status.dart';
 import '../models/server_info.dart';
 import 'manual_connection_screen.dart';
+import 'direct_connection_screen.dart';
+import 'qr_code_scanner_screen.dart';
 
 class DiscoveryScreen extends StatefulWidget {
   const DiscoveryScreen({super.key});
@@ -37,11 +39,40 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         title: const Text('Conectar ao Servidor'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.qr_code_scanner),
+            onPressed: () async {
+              final result = await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const QrCodeScannerScreen(),
+                ),
+              );
+              if (result == true && context.mounted) {
+                // Se conectou com sucesso, pode navegar para tela principal
+                Navigator.of(context).pop();
+              }
+            },
+            tooltip: 'Escanear QR Code',
+          ),
+          IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () {
               context.read<ConnectionProvider>().stopDiscovery();
               context.read<ConnectionProvider>().startDiscovery();
             },
+            tooltip: 'Atualizar',
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings_ethernet),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const DirectConnectionScreen(),
+                ),
+              );
+            },
+            tooltip: 'Conexão Direta',
           ),
           IconButton(
             icon: const Icon(Icons.settings),
@@ -53,6 +84,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 ),
               );
             },
+            tooltip: 'Conexão Manual',
           ),
         ],
       ),
@@ -97,6 +129,22 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                   ),
                   const SizedBox(height: 24),
                   FilledButton.icon(
+                    onPressed: () async {
+                      final result = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const QrCodeScannerScreen(),
+                        ),
+                      );
+                      if (result == true && context.mounted) {
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    icon: const Icon(Icons.qr_code_scanner),
+                    label: const Text('Escanear QR Code'),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
                     onPressed: () {
                       connectionProvider.stopDiscovery();
                       connectionProvider.startDiscovery();
@@ -104,8 +152,21 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     icon: const Icon(Icons.refresh),
                     label: const Text('Tentar Novamente'),
                   ),
-                  const SizedBox(height: 16),
-                  TextButton.icon(
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DirectConnectionScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.settings_ethernet),
+                    label: const Text('Conectar por IP'),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -114,8 +175,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         ),
                       );
                     },
-                    icon: const Icon(Icons.settings_ethernet),
-                    label: const Text('Conectar Manualmente'),
+                    icon: const Icon(Icons.settings),
+                    label: const Text('Conexão Manual'),
                   ),
                 ],
               ),
@@ -149,12 +210,17 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     final connectionProvider = context.read<ConnectionProvider>();
     final success = await connectionProvider.connectToServer(server);
 
-    if (!success && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Falha ao conectar ao servidor'),
-        ),
-      );
+    if (context.mounted) {
+      if (success) {
+        // Retornar true para indicar conexão bem-sucedida
+        Navigator.of(context).pop(true);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Falha ao conectar ao servidor'),
+          ),
+        );
+      }
     }
   }
 }

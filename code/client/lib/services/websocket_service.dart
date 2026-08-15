@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import '../models/connection_status.dart';
+import 'transport_service.dart';
 
-class WebSocketService {
+class WebSocketService implements TransportService {
+  @override
+  String get transportName => 'WebSocket';
   WebSocketChannel? _channel;
   final StreamController<ConnectionStatus> _statusController =
       StreamController<ConnectionStatus>.broadcast();
@@ -14,7 +17,11 @@ class WebSocketService {
   Stream<Map<String, dynamic>> get messageStream => _messageController.stream;
 
   ConnectionStatus _status = ConnectionStatus.disconnected;
+  @override
   ConnectionStatus get status => _status;
+  
+  @override
+  bool get isConnected => status == ConnectionStatus.connected;
 
   Timer? _reconnectTimer;
   String? _lastServerAddress;

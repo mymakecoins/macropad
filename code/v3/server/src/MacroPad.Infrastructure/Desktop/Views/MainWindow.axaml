@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:localViews="clr-namespace:MacroPad.Infrastructure.Desktop.Views"
+        x:Class="MacroPad.Infrastructure.Desktop.Views.MainWindow"
+        Title="MacroPad Server v3 - Centro de Controle Desktop"
+        Width="800" Height="600"
+        MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Banner de Status & Top Bar -->
+        <Border Grid.Row="0" Background="#1E1E2E" Padding="16">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Orientation="Vertical" Spacing="4">
+                    <TextBlock Text="MacroPad Server v3" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="Status: Executando" Foreground="#A6E3A1" FontWeight="SemiBold" Name="txtStatus"/>
+                        <TextBlock Text="URL: http://127.0.0.1:5000" Foreground="#CDD6F4" Name="txtServerUrl"/>
+                        <TextBlock Text="Sessão: Wayland" Foreground="#FAB387" FontWeight="SemiBold" Name="txtSessionType"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="Recarregar" Click="OnRefreshClicked" Name="btnRefresh"/>
+            </Grid>
+        </Border>
+
+        <!-- Banner de Aviso Wayland -->
+        <Border Grid.Row="1" Background="#E64553" Padding="12" Margin="12,12,12,0" CornerRadius="6" Name="WaylandWarningBanner" IsVisible="False">
+            <StackPanel Orientation="Vertical" Spacing="4">
+                <TextBlock Text="⚠️ Aviso de Compatibilidade Wayland" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Sessão Wayland detectada. O servidor está utilizando o modo virtual / uinput para injeção de teclas e mouse." Foreground="White" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- TabControl Principal -->
+        <TabControl Grid.Row="2" Margin="12">
+            <!-- Aba 1: Pareamento & QR Code -->
+            <TabItem Header="Pareamento &amp; QR Code">
+                <ScrollViewer>
+                    <StackPanel Spacing="16" Margin="16">
+                        <Button Content="Iniciar Novo Pareamento" Click="OnStartPairingClicked" Padding="12,8" FontWeight="Bold" Name="btnStartPairing"/>
+
+                        <Border Background="#252538" Padding="16" CornerRadius="8" Name="PairingPanel" IsVisible="False">
+                            <Grid ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto,Auto" HorizontalAlignment="Center">
+                                <localViews:QrCodeControl Grid.Column="0" Grid.RowSpan="4" Name="QrCodeRenderer" Width="200" Height="200" Margin="0,0,16,0"/>
+
+                                <TextBlock Grid.Column="1" Grid.Row="0" Text="PIN de Pareamento:" Foreground="#CDD6F4" FontSize="14"/>
+                                <TextBlock Grid.Column="1" Grid.Row="1" Text="123456" Name="TxtPin" FontSize="36" FontWeight="Bold" Foreground="#89B4FA" LetterSpacing="4"/>
+
+                                <TextBlock Grid.Column="1" Grid.Row="2" Text="Tempo Restante:" Foreground="#CDD6F4" FontSize="12" Margin="0,12,0,0"/>
+                                <TextBlock Grid.Column="1" Grid.Row="3" Text="120 seg" Name="TxtRemainingTime" FontSize="18" FontWeight="SemiBold" Foreground="#A6E3A1"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Aba 2: Dispositivos Autorizados -->
+            <TabItem Header="Dispositivos Autorizados">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0" Text="Gerenciamento de Dispositivos Conectados" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <ListBox Grid.Row="1" Name="LstDevices">
+                        <!-- Renderizado dinamicamente via C# codebehind -->
+                    </ListBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Aba 3: Autostart & Backup -->
+            <TabItem Header="Autostart &amp; Backup">
+                <StackPanel Spacing="24" Margin="16">
+                    <!-- Autostart -->
+                    <Border Background="#252538" Padding="16" CornerRadius="8">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Inicialização Automática no Linux" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="Permite iniciar o servidor automaticamente ao fazer login no sistema (~/.config/autostart/macropad.desktop)." Foreground="#A6ADC8" TextWrapping="Wrap"/>
+                            <CheckBox Content="Habilitar Autostart com o Sistema" Name="ChkAutostart" Click="OnAutostartToggled"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Backup -->
+                    <Border Background="#252538" Padding="16" CornerRadius="8">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Backup Atômico do Banco SQLite" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="Gera uma cópia transacionalmente consistente do banco de dados SQLite sem interromper chamadas ativas." Foreground="#A6ADC8" TextWrapping="Wrap"/>
+                            <Button Content="Criar Backup Agora" Click="OnCreateBackupClicked" Name="btnCreateBackup"/>
+                            <TextBlock Text="" Name="TxtBackupResult" Foreground="#A6E3A1" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

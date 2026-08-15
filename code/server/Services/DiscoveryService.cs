@@ -63,6 +63,37 @@ public class DiscoveryService : BackgroundService
         }
     }
 
+    /// <summary>
+    /// Valida um PIN de pareamento
+    /// </summary>
+    /// <param name="pin">PIN a ser validado</param>
+    /// <returns>True se o PIN é válido e não expirou, False caso contrário</returns>
+    public bool ValidatePairingPin(string pin)
+    {
+        CleanExpiredPins();
+
+        if (string.IsNullOrWhiteSpace(pin))
+        {
+            return false;
+        }
+
+        if (!_pairingPins.TryGetValue(pin, out var pinInfo))
+        {
+            _logger.LogDebug("PIN inválido: {Pin}", pin);
+            return false;
+        }
+
+        if (pinInfo.ExpirationTime < DateTime.UtcNow)
+        {
+            _logger.LogDebug("PIN expirado: {Pin}", pin);
+            _pairingPins.TryRemove(pin, out _);
+            return false;
+        }
+
+        _logger.LogInformation("PIN validado com sucesso: {Pin}", pin);
+        return true;
+    }
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         try

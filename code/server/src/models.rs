@@ -45,7 +45,7 @@ pub struct Profile {
     pub current_page_id: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 pub enum MessageType {
     Discovery,
     DiscoveryResponse,

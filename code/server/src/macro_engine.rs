@@ -1,9 +1,9 @@
 use std::collections::HashMap;
-use rdev::{simulate, Key, Event, EventType};
+use rdev::{simulate, Key, EventType};
 use std::time::Duration;
 use tokio::time::sleep;
 
-use crate::models::{Action, ActionType, ButtonConfig, PageConfig, Profile};
+use crate::models::{Action, ActionType, Profile};
 
 pub struct MacroEngine {
     profiles: HashMap<String, Profile>,
@@ -22,7 +22,7 @@ impl MacroEngine {
         // Encontrar o botão no perfil atual
         let profile = self.get_current_profile()?;
         let page = profile.pages.iter()
-            .find(|p| p.id == profile.current_page_id.as_ref().unwrap_or(&String::new()))
+            .find(|p| p.id == *profile.current_page_id.as_ref().unwrap_or(&String::new()))
             .ok_or("Página não encontrada")?;
         
         let button = page.buttons.iter()
@@ -71,7 +71,7 @@ impl MacroEngine {
                 match key {
                     Key::ControlLeft | Key::ControlRight |
                     Key::ShiftLeft | Key::ShiftRight |
-                    Key::AltLeft | Key::AltRight |
+                    Key::Alt | Key::AltGr |
                     Key::MetaLeft | Key::MetaRight => {
                         modifiers.push(key);
                     }
@@ -108,7 +108,7 @@ impl MacroEngine {
             .and_then(|v| v.as_str()) {
             
             // Simular digitação caractere por caractere
-            for ch in text.chars() {
+            for _ch in text.chars() {
                 // TODO: Implementar mapeamento de caracteres para teclas
                 // Por enquanto, usar uma abordagem simplificada
                 sleep(Duration::from_millis(10)).await;
@@ -165,7 +165,7 @@ impl MacroEngine {
         match key_str.to_uppercase().as_str() {
             "CTRL" | "CONTROL" => Ok(Key::ControlLeft),
             "SHIFT" => Ok(Key::ShiftLeft),
-            "ALT" => Ok(Key::AltLeft),
+            "ALT" => Ok(Key::Alt),
             "META" | "CMD" | "WIN" => Ok(Key::MetaLeft),
             "ENTER" => Ok(Key::Return),
             "SPACE" => Ok(Key::Space),
@@ -180,7 +180,7 @@ impl MacroEngine {
             _ => {
                 // Tentar mapear para tecla de caractere
                 if key_str.len() == 1 {
-                    let ch = key_str.chars().next().unwrap();
+                    let _ch = key_str.chars().next().unwrap();
                     // TODO: Implementar mapeamento completo de caracteres
                     Err(format!("Tecla não suportada: {}", key_str).into())
                 } else {

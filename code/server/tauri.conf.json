@@ -28,9 +28,6 @@
         "unminimize": true,
         "startDragging": true
       },
-      "tray": {
-        "all": true
-      },
       "clipboard": {
         "all": true
       }
@@ -59,13 +56,7 @@
         "height": 600,
         "visible": false
       }
-    ],
-    "systemTray": {
-      "iconPath": "icons/icon.png",
-      "iconAsTemplate": true,
-      "menuOnLeftClick": false,
-      "tooltip": "Macro Pad Server"
-    }
+    ]
   }
 }
 

@@ -1,0 +1,25 @@
+[Unit]
+Description=MacroPad Server v3 Daemon (User Service)
+Documentation=https://github.com/mymakecoins/macropad
+After=network.target graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/macropad --no-gui
+Restart=on-failure
+RestartSec=5s
+
+# Hardening & Security Isolation Directives
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictRealtime=true
+
+# Allow Write Access Only to Data and Configuration Directories
+ReadWritePaths=%h/.local/share/macropad %h/.config/macropad %h/.config/autostart
+
+[Install]
+WantedBy=default.target
